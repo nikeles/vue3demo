@@ -1,0 +1,5 @@
+# 本项目锁定依赖版本，安装时不启用发布时长门槛
+minimumReleaseAge: 0
+
+allowBuilds:
+  vue-demi: true

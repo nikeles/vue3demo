@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+.DS_Store
+*.log
+
+# 由 unplugin-vue-components 生成
+src/types/components.d.ts
+
+# Trae / 调试产物
+.screenshots
+.trae-html-share-packages

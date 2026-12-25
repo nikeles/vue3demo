@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { ref, useTemplateRef } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import type { UserItem } from '@/api/types'
 import { createUser, deleteUser, getUserList, updateUser } from '@/api/user'
 import PageHeader from '@/components/base/PageHeader.vue'
@@ -15,8 +15,12 @@ const formRef = useTemplateRef<{ validate: () => Promise<boolean> }>('form')
 const dialogVisible = ref(false)
 const editingId = ref<number | null>(null)
 const formModel = ref<Record<string, unknown>>({})
+const submitting = ref(false)
+
+const dialogTitle = computed(() => (editingId.value === null ? '新建账号' : '编辑账号'))
 
 const columns = [
+  { prop: 'id', label: 'ID', width: 80 },
   { prop: 'name', label: '账号', minWidth: 140 },
   { prop: 'email', label: '邮箱', minWidth: 190 },
   { prop: 'role', label: '角色', width: 100 },
@@ -26,7 +30,7 @@ const columns = [
 ]
 
 const schema: SchemaField[] = [
-  { key: 'name', label: '账号', type: 'input', required: true, placeholder: '请输入账号名' },
+  { key: 'name', label: '用户名', type: 'input', required: true, placeholder: '请输入账号名' },
   { key: 'email', label: '邮箱', type: 'input', required: true, placeholder: 'name@ops.dev' },
   {
     key: 'role',
@@ -75,7 +79,7 @@ async function submit(): Promise<void> {
     role: (formModel.value.role ?? 'viewer') as UserItem['role'],
     status: (formModel.value.status ? 'active' : 'disabled') as UserItem['status'],
   }
-
+  submitting.value = true
   try {
     if (editingId.value !== null) {
       await updateUser(editingId.value, payload)
@@ -87,6 +91,8 @@ async function submit(): Promise<void> {
     await tableRef.value?.refresh()
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : '保存失败')
+  } finally {
+    submitting.value = false
   }
 }
 
@@ -135,17 +141,16 @@ async function remove(row: UserItem): Promise<void> {
           删除
         </el-button>
       </template>
+      <template #empty>
+        <span class="users__empty">暂无符合条件的账号，试试调整关键字</span>
+      </template>
     </ProTable>
 
-    <el-dialog
-      v-model="dialogVisible"
-      :title="editingId === null ? '新建账号' : '编辑账号'"
-      width="440px"
-    >
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="440px">
       <SchemaForm ref="form" v-model="formModel" :schema="schema" />
       <template #footer>
         <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submit">保存</el-button>
+        <el-button type="primary" :loading="submitting" @click="submit">保存</el-button>
       </template>
     </el-dialog>
   </div>
@@ -155,5 +160,10 @@ async function remove(row: UserItem): Promise<void> {
 .users {
   display: grid;
   gap: 16px;
+}
+
+.users__empty {
+  color: var(--color-ink-muted);
+  font-size: 13px;
 }
 </style>

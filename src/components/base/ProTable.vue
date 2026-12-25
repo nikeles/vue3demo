@@ -91,6 +91,12 @@ defineExpose({ refresh: refetch })
           </slot>
         </template>
       </el-table-column>
+
+      <template #empty>
+        <slot name="empty">
+          <span class="pro-table__empty">暂无数据</span>
+        </slot>
+      </template>
     </el-table>
 
     <div class="pro-table__footer">
@@ -136,5 +142,10 @@ defineExpose({ refresh: refetch })
 .pro-table__footer {
   display: flex;
   justify-content: flex-end;
+}
+
+.pro-table__empty {
+  color: var(--color-ink-muted);
+  font-size: 13px;
 }
 </style>

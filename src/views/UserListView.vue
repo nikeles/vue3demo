@@ -7,12 +7,13 @@ import PageHeader from '@/components/base/PageHeader.vue'
 import ProTable from '@/components/base/ProTable.vue'
 import SchemaForm, { type SchemaField } from '@/components/base/SchemaForm.vue'
 import { usePermission } from '@/composables/usePermission'
+import { useToggle } from '@/composables/useToggle'
 
 const { has } = usePermission()
 
 const tableRef = useTemplateRef<{ refresh: () => unknown }>('table')
 const formRef = useTemplateRef<{ validate: () => Promise<boolean> }>('form')
-const dialogVisible = ref(false)
+const { state: dialogVisible, open: openDialog, close: closeDialog } = useToggle()
 const editingId = ref<number | null>(null)
 const formModel = ref<Record<string, unknown>>({})
 const submitting = ref(false)
@@ -55,7 +56,7 @@ const roleText: Record<string, string> = {
 function openCreate(): void {
   editingId.value = null
   formModel.value = { name: '', email: '', role: 'viewer', status: true }
-  dialogVisible.value = true
+  openDialog()
 }
 
 function openEdit(row: UserItem): void {
@@ -66,7 +67,7 @@ function openEdit(row: UserItem): void {
     role: row.role,
     status: row.status === 'active',
   }
-  dialogVisible.value = true
+  openDialog()
 }
 
 async function submit(): Promise<void> {
@@ -87,7 +88,7 @@ async function submit(): Promise<void> {
       await createUser(payload)
     }
     ElMessage.success('已保存')
-    dialogVisible.value = false
+    closeDialog()
     await tableRef.value?.refresh()
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : '保存失败')
@@ -149,7 +150,7 @@ async function remove(row: UserItem): Promise<void> {
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="440px">
       <SchemaForm ref="form" v-model="formModel" :schema="schema" />
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button @click="closeDialog">取消</el-button>
         <el-button type="primary" :loading="submitting" @click="submit">保存</el-button>
       </template>
     </el-dialog>

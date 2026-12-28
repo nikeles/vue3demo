@@ -36,6 +36,12 @@ export const asyncRoutes: RouteRecordRaw[] = [
         component: () => import('@/views/UserListView.vue'),
         meta: { title: '用户管理', permission: 'user:list' },
       },
+      {
+        path: 'profile',
+        name: 'profile',
+        component: () => import('@/views/ProfileView.vue'),
+        meta: { title: '个人中心' },
+      },
     ],
   },
 ]

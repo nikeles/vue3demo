@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { computed, ref, useTemplateRef } from 'vue'
-import type { UserItem } from '@/api/types'
+import type { UserItem, UserRole, UserStatus } from '@/api/types'
 import { createUser, deleteUser, getUserList, updateUser } from '@/api/user'
 import PageHeader from '@/components/base/PageHeader.vue'
 import ProTable from '@/components/base/ProTable.vue'
@@ -47,10 +47,16 @@ const schema: SchemaField[] = [
   { key: 'status', label: '启用', type: 'switch' },
 ]
 
-const roleText: Record<string, string> = {
+// key 限定为 UserRole：少写或写错角色名，typecheck 会直接报错
+const roleText: Record<UserRole, string> = {
   admin: '管理员',
   editor: '编辑',
   viewer: '访客',
+}
+
+const statusMeta: Record<UserStatus, { label: string; type: 'success' | 'info' }> = {
+  active: { label: '启用', type: 'success' },
+  disabled: { label: '停用', type: 'info' },
 }
 
 function openCreate(): void {
@@ -129,11 +135,11 @@ async function remove(row: UserItem): Promise<void> {
       :page-size="10"
     >
       <template #cell-role="{ row }">
-        {{ roleText[(row as UserItem).role] ?? (row as UserItem).role }}
+        {{ roleText[(row as UserItem).role] }}
       </template>
       <template #cell-status="{ row }">
-        <el-tag :type="(row as UserItem).status === 'active' ? 'success' : 'info'" size="small">
-          {{ (row as UserItem).status === 'active' ? '启用' : '停用' }}
+        <el-tag :type="statusMeta[(row as UserItem).status].type" size="small">
+          {{ statusMeta[(row as UserItem).status].label }}
         </el-tag>
       </template>
       <template #cell-actions="{ row }">

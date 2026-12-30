@@ -50,7 +50,7 @@ function goDashboard(): void {
   display: grid;
   gap: 14px;
   padding: 16px;
-  background: #fff;
+  background: var(--color-panel);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
 }

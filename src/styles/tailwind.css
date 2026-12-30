@@ -6,6 +6,7 @@
   --color-line: rgba(23, 23, 23, 0.12);
   --color-ink: #171717;
   --color-ink-muted: #52525b;
+  --color-panel: #ffffff;
   --color-brand: #0fdc78;
   --color-brand-text: #004d26;
   --radius-card: 12px;
@@ -14,6 +15,16 @@
 :root {
   --layout-aside: 220px;
   --layout-header: 56px;
+}
+
+/* 主题切换：appStore.isDark 为 true 时 <html> 会带上 dark 类，这里覆盖上面的颜色变量 */
+html.dark {
+  --color-surface: #141414;
+  --color-surface-muted: #1d1e1f;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-ink: #e5eaf3;
+  --color-ink-muted: #a3a6ad;
+  --color-panel: #1d1e1f;
 }
 
 html,

@@ -61,7 +61,7 @@ async function submit(): Promise<void> {
 .login__card {
   width: 340px;
   padding: 28px 24px;
-  background: #fff;
+  background: var(--color-panel);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
 }

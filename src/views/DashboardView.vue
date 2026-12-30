@@ -138,7 +138,7 @@ function kpiText(item: { value: number; unit: string }): string {
   display: grid;
   gap: 4px;
   padding: 14px 16px;
-  background: #fff;
+  background: var(--color-panel);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
 }
@@ -162,7 +162,7 @@ function kpiText(item: { value: number; unit: string }): string {
 
 .panel {
   padding: 16px;
-  background: #fff;
+  background: var(--color-panel);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
 }

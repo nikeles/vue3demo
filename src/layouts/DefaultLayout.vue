@@ -33,6 +33,9 @@ function handleLogout(): void {
         <el-button text @click="appStore.toggleSidebar()">
           {{ appStore.sidebarCollapsed ? '展开' : '收起' }}
         </el-button>
+        <el-button text @click="appStore.toggleTheme()">
+          {{ appStore.isDark ? '切换浅色' : '切换深色' }}
+        </el-button>
         <span class="layout__spacer" />
         <span class="layout__user">{{ userStore.profile?.name ?? '未登录' }}</span>
         <el-button text @click="handleLogout">退出</el-button>
@@ -60,7 +63,7 @@ function handleLogout(): void {
 .layout__aside {
   min-width: 0;
   overflow: hidden;
-  background: #fff;
+  background: var(--color-panel);
   border-right: 1px solid var(--color-line);
 }
 
@@ -86,7 +89,7 @@ function handleLogout(): void {
   gap: 8px;
   height: var(--layout-header);
   padding: 0 16px;
-  background: #fff;
+  background: var(--color-panel);
   border-bottom: 1px solid var(--color-line);
 }
 
